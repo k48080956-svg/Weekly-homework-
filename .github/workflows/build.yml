@@ -24,9 +24,15 @@ jobs:
         run: |
           yes | buildozer android update
 
+            - name: Check Android SDK
+        run: |
+          echo "Checking SDK tools"
+          ls -la /github/home/.buildozer/android/platform/android-sdk/build-tools || true
+          find /github/home/.buildozer/android/platform -name aidl -type f || true
+
       - name: Build APK
         run: yes | buildozer -v android debug
-
+      
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
