@@ -1,5 +1,4 @@
 
-
 name: Build Homework APK
 
 on:
@@ -24,8 +23,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: homework-manager-apk
-          path: bin/*.apk
-
           name: homework-manager-apk
           path: bin/*.apk
