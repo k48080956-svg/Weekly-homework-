@@ -17,8 +17,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Clean old SDK
+        run: rm -rf /github/home/.buildozer
+
       - name: Build APK
-        run: yes | buildozer android debug
+        run: yes | buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
