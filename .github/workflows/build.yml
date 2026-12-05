@@ -20,14 +20,18 @@ jobs:
       - name: Clean old Android SDK
         run: rm -rf /github/home/.buildozer
 
-      - name: Install Android SDK packages
-        run: |
-          yes | buildozer android update
+      - name: Build APK
+        run: yes | buildozer -v android debug
 
-            - name: Check Android SDK
-        run: |
-          echo "Checking SDK tools"
-          ls -la /github/home/.buildozer/android/platform/android-sdk/build-tools || true
+      - name: Check APK
+        run: ls -lh bin/*.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: homework-manager-apk
+          path: bin/*.apk
+  ls -la /github/home/.buildozer/android/platform/android-sdk/build-tools || true
           find /github/home/.buildozer/android/platform -name aidl -type f || true
 
       - name: Build APK
