@@ -20,9 +20,14 @@ jobs:
       - name: Clean old SDK
         run: rm -rf /github/home/.buildozer
 
+            - name: Install Android Build Tools
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "build-tools;35.0.0"
+
       - name: Build APK
         run: yes | buildozer -v android debug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
