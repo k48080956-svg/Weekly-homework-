@@ -17,19 +17,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Clean old SDK
-        run: rm -rf /github/home/.buildozer
-
-      - name: Check Android SDK
-        run: |
-          echo "HOME=$HOME"
-          find "$HOME/.buildozer" 
-
-      -name sdkmanager -type f
-          find "$HOME/.buildozer" -type d -name build-tools
-
       - name: Build APK
         run: yes | buildozer -v android debug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: homework-manager-apk
+          path: bin/*.apk
+    run: yes | buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
