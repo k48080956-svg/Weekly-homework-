@@ -11,7 +11,7 @@ source.include_exts = py,json
 
 version = 1.0
 
-requirements = python3,kivy,pyjnius
+requirements = python3==3.12.8,kivy,pyjnius
 
 orientation = portrait
 fullscreen = 0
