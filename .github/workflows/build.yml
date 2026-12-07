@@ -1,58 +1,33 @@
-
-
 name: Build Homework APK
 
+on:
   workflow_dispatch:
   push:
     branches:
       - main
 
-  build:
-    runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/kivy/buildozer:latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Build APK
-        run: yes | buildozer -v android debug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: homework-manager-apk
-          path: bin/*.apk
-   - main
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Build debug APK
     runs-on: ubuntu-latest
     container:
       image: ghcr.io/kivy/buildozer:latest
+      options: --user root
+    timeout-minutes: 120
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Build APK
-        run: yes | buildozer -v android debug
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: homework-manager-apk
           path: bin/*.apk
-
-        uses: actions/upload-artifact@v4
-        with:
-          name: homework-manager-apk
-          path: bin/*.apk
-    run: yes | buildozer -v android debug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: homework-manager-apk
-          path: bin/*.apk
+          if-no-files-found: error
