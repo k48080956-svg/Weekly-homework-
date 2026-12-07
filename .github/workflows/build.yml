@@ -24,7 +24,26 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build APK
-        run: buildozer -v android debug
+        run: |
+          set -eux
+
+          # First run bootstraps buildozer's Android SDK. It may stop early
+          # because buildozer always grabs the newest build-tools it finds,
+          # and the SDK repository currently offers a preview build
+          # (build-tools;38.0.0rc1) that cannot be installed without the
+          # preview channel.
+          buildozer -v android debug || true
+          if ls bin/*.apk >/dev/null 2>&1; then
+            echo "APK already built"
+            exit 0
+          fi
+
+          # Install a stable build-tools so the aidl check can pass.
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          SDKM="$(ls "$SDK"/cmdline-tools/latest/bin/sdkmanager "$SDK"/tools/bin/sdkmanager 2>/dev/null | head -n 1)"
+          yes | "$SDKM" --sdk_root="$SDK" "build-tools;35.0.0" >/dev/null
+
+          buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
